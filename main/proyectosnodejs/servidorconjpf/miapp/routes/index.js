@@ -21,7 +21,25 @@ router.get('/saludo', (req, res) => {
     </html>
   `);
 });
+/*** 
+router.get('/', (req, res) => {
+  res.sendFile(process.cwd() + '/public/index.html');
+});
+*/
+/***
+router.get('/style.css', (req, res) => {
+  res.sendFile(process.cwd() + '/public/stylesheets/style.css');
+});
+****/
+
+router.use(express.static('public'));
+
+let mensajes = [];
+
+router.get("/api/data", (req, res) => {
+  res.json(mensajes);
+});
 
 
-  
+
 export default router;
